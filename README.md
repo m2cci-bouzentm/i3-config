@@ -11,6 +11,7 @@ This repository contains all configuration files for a fully customized i3 deskt
 - **Alternative Bar**: Polybar configuration
 - **Compositor**: Picom with animations, blur effects, and transparency
 - **Terminal**: Alacritty with Nord theme
+- **Shell**: Zsh with Oh My Zsh, Nord Agnoster theme, and vim keybindings
 - **Wallpapers**: Nord-themed wallpapers
 - **Scripts**: Setup scripts for input devices
 
@@ -52,6 +53,16 @@ i3-config/
 │   └── config.ini         # Polybar configuration
 ├── terminal/              # Terminal configurations
 │   └── alacritty.toml     # Alacritty terminal config
+├── shell/                 # Shell configurations
+│   ├── zsh/
+│   │   └── .zshrc         # Zsh configuration
+│   └── oh-my-zsh/
+│       ├── themes/
+│       │   └── nord-agnoster.zsh-theme  # Nord-themed prompt
+│       └── plugins/       # Custom zsh plugins
+│           ├── zsh-autosuggestions/
+│           ├── zsh-syntax-highlighting/
+│           └── zsh-vi-mode/
 ├── wallpapers/            # Nord-themed wallpapers
 │   ├── nord-geometric.png
 │   ├── nord-textured.png
@@ -78,6 +89,9 @@ sudo apt install picom
 # Additional tools
 sudo apt install feh maim xclip albert autokey-gtk
 
+# Shell
+sudo apt install zsh curl git
+
 # Fonts
 sudo apt install fonts-firacode
 ```
@@ -94,11 +108,13 @@ cp -r ~/.config/picom ~/.config/backup/ 2>/dev/null || true
 
 2. **Install configurations**:
 ```bash
-# Copy configurations
+# Copy window manager configurations
 cp -r i3/ ~/.config/
 cp -r i3status/ ~/.config/
 cp -r picom/ ~/.config/
 cp -r polybar/ ~/.config/  # Optional
+
+# Copy terminal configuration
 cp terminal/alacritty.toml ~/.config/alacritty/
 
 # Copy wallpapers
@@ -113,13 +129,37 @@ chmod +x ~/i3-setup.sh
 mkdir -p ~/screenshots
 ```
 
-3. **Update paths** (if needed):
+3. **Install shell configuration**:
+```bash
+# Install Oh My Zsh (if not already installed)
+sh -c "$(curl -fsSL https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+
+# Copy shell configurations
+cp shell/zsh/.zshrc ~/
+cp shell/oh-my-zsh/themes/nord-agnoster.zsh-theme ~/.oh-my-zsh/themes/
+cp -r shell/oh-my-zsh/plugins/* ~/.oh-my-zsh/custom/plugins/
+
+# Install additional zsh plugins (if not already present)
+git clone https://github.com/zsh-users/zsh-autosuggestions ~/.oh-my-zsh/custom/plugins/zsh-autosuggestions
+git clone https://github.com/zsh-users/zsh-syntax-highlighting ~/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting
+git clone https://github.com/jeffreytse/zsh-vi-mode ~/.oh-my-zsh/custom/plugins/zsh-vi-mode
+
+# Set zsh as default shell
+chsh -s $(which zsh)
+```
+
+4. **Update paths** (if needed):
 - Edit `i3/config` to match your username/paths
 - Update wallpaper path in i3 config if different
+- Update paths in `.zshrc` for your specific setup
 
-4. **Restart i3**:
+5. **Restart and enjoy**:
 ```bash
+# Restart i3
 i3-msg restart
+
+# Restart terminal or source zsh config
+source ~/.zshrc
 ```
 
 ## Configuration Details
@@ -158,6 +198,28 @@ Special styling for different applications:
 - **Terminals**: ⚡ icon in title
 - **File Managers**: 📁 icon in title
 - **Media Players**: 🎵/🎬 icons
+
+### Shell Features
+
+**Nord Agnoster Theme:**
+- Beautiful Nord color palette in the prompt
+- Git status with visual indicators
+- Powerline symbols for professional look
+- AWS profile display (when applicable)
+- Python virtualenv integration
+
+**Zsh Plugins:**
+- **zsh-autosuggestions**: Command completion suggestions
+- **zsh-syntax-highlighting**: Real-time syntax highlighting
+- **zsh-vi-mode**: Vim keybindings in shell (hjkl navigation, etc.)
+- **git**: Enhanced git commands and aliases
+
+**Key Features:**
+- Tab completion with suggestions
+- Shift+Tab to accept suggestions
+- Vim-style editing mode
+- Git branch and status in prompt
+- Command history with incremental search
 
 ### Dual Monitor Setup
 
@@ -225,6 +287,7 @@ opacity-rule = [
 
 ## Dependencies
 
+### Core Components
 - **i3-wm**: Window manager
 - **i3status**: Status bar
 - **picom**: Compositor (preferably picom-jonaburg)
@@ -233,7 +296,16 @@ opacity-rule = [
 - **xclip**: Clipboard integration
 - **albert**: Application launcher
 - **autokey-gtk**: Key automation
+
+### Shell Components
+- **zsh**: Z shell
+- **oh-my-zsh**: Zsh framework
+- **curl**: For downloading oh-my-zsh
+- **git**: For plugin installation
+
+### Fonts
 - **FiraCode Nerd Font**: Icons and symbols
+- **Powerline fonts**: For theme symbols
 
 ## Contributing
 
